@@ -57,6 +57,10 @@ html[data-november-cusp="1"] {
   --zt-info: #e0fcff;
   --zt-border-strong: rgba(184,248,255,.6);
 }
+html[data-november-eclipse="1"] {
+  --zt-info: #f0feff;
+  --zt-border-strong: rgba(200,252,255,.64);
+}
 `;
 
 export function injectTheme() {

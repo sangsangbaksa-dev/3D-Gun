@@ -55,6 +55,9 @@ html[data-november-liminal="1"] #ztTitle{background:linear-gradient(#0000 55%,#0
 html[data-november-cusp="1"] #ztTitle .leaf{opacity:1;animation-name:tbLeafCusp}
 @keyframes tbLeafCusp{0%{transform:translate(0,0) rotate(-20deg);opacity:0}10%{opacity:1}100%{transform:translate(calc(var(--dx,48px) * 1.7),108vh) rotate(480deg);opacity:0}}
 html[data-november-cusp="1"] #ztTitle{background:linear-gradient(#0000 55%,#0a0306aa),linear-gradient(#6a9cc43a,#06182818 55%,#0000 70%),linear-gradient(86deg,#0000 54%,#68a8b830 100%),linear-gradient(266deg,#0000 62%,#60a8c828 100%)}
+html[data-november-eclipse="1"] #ztTitle .leaf{opacity:1;animation-name:tbLeafEclipse}
+@keyframes tbLeafEclipse{0%{transform:translate(0,0) rotate(-22deg);opacity:0}10%{opacity:1}100%{transform:translate(calc(var(--dx,48px) * 1.75),108vh) rotate(500deg);opacity:0}}
+html[data-november-eclipse="1"] #ztTitle{background:linear-gradient(#0000 55%,#0a0306aa),linear-gradient(#6a9cc43c,#04142014 55%,#0000 70%),linear-gradient(84deg,#0000 52%,#70b0c838 100%),linear-gradient(264deg,#0000 60%,#68b0d030 100%)}
 @media (prefers-reduced-motion:reduce){#ztTitle .leaf{display:none}}
 @keyframes tbGlow{50%{filter:drop-shadow(0 0 26px ${TEAL}bb) drop-shadow(0 0 6px ${TEAL}55)}}
 @keyframes tbPulseBtn{50%{box-shadow:0 0 8px ${ORANGE}66}}

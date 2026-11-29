@@ -16,7 +16,10 @@
   var novThreshold = m === 11 && d >= 26;
   var novLiminal = m === 11 && d >= 27;
   var novCusp = m === 11 && d >= 28;
-  var extra = m === 11 ? (novCusp
+  var novEclipse = m === 11 && d >= 29;
+  var extra = m === 11 ? (novEclipse
+      ? (ko ? '11월 종일, 12월 앞 마지막 낮' : 'November eclipse, the last day before snow')
+      : novCusp
       ? (ko ? '11월 끝, 눈 앞 한밤' : 'November cusp, the final night before snow')
       : novLiminal
       ? (ko ? '11월 경계, 달의 마지막 숨' : 'November liminal, the month’s last breath')
@@ -46,8 +49,11 @@
   if (novThreshold) { document.documentElement.dataset.novemberThreshold = '1'; document.body.dataset.novemberThreshold = '1'; }
   if (novLiminal) { document.documentElement.dataset.novemberLiminal = '1'; document.body.dataset.novemberLiminal = '1'; }
   if (novCusp) { document.documentElement.dataset.novemberCusp = '1'; document.body.dataset.novemberCusp = '1'; }
+  if (novEclipse) { document.documentElement.dataset.novemberEclipse = '1'; document.body.dataset.novemberEclipse = '1'; }
   var titleBase = ko ? '3D-GUN · 좀비 타이쿤 3D' : '3D-GUN · Zombie Tycoon 3D';
-  var titleExtra = m === 11 ? (novCusp
+  var titleExtra = m === 11 ? (novEclipse
+      ? (ko ? ' · 11월 종일, 12월 앞 마지막 낮' : ' · November eclipse, the last day before snow')
+      : novCusp
       ? (ko ? ' · 11월 끝, 눈 앞 한밤' : ' · November cusp, the final night before snow')
       : novLiminal
       ? (ko ? ' · 11월 경계, 달의 마지막 숨' : ' · November liminal, the month’s last breath')
@@ -195,6 +201,12 @@
   body[data-november-cusp="1"] #banner { text-shadow:0 3px 16px #0a1828,0 0 62px #98e8ffbb; }
   body[data-november-cusp="1"] #wave.pop { animation-name:wavePopNovCusp; }
   @keyframes wavePopNovCusp { 0% { transform:scale(1); } 32% { transform:scale(1.14); text-shadow:0 0 34px #e8fcffcc; } 100% { transform:scale(1); text-shadow:inherit; } }
+  body[data-november-eclipse="1"] #prepBar .fill { background:linear-gradient(90deg,#041838,#d8fcff); }
+  body[data-november-eclipse="1"] #res { border-color:#c0f8ff; box-shadow:0 0 52px #a8e8ff88; }
+  body[data-november-eclipse="1"] #pauseBanner { border-color:#d8fcff; box-shadow:0 8px 32px #000a,0 0 62px #a8f0ffaa; }
+  body[data-november-eclipse="1"] #banner { text-shadow:0 3px 16px #0a1828,0 0 66px #a8f0ffcc; }
+  body[data-november-eclipse="1"] #wave.pop { animation-name:wavePopNovEclipse; }
+  @keyframes wavePopNovEclipse { 0% { transform:scale(1); } 30% { transform:scale(1.15); text-shadow:0 0 36px #f0feffdd; } 100% { transform:scale(1); text-shadow:inherit; } }
   body[data-season="november"] #help { color:#b8d4e8; text-shadow:0 1px 3px #0a1828,0 0 12px #2a405533; }
   body[data-late-november="1"] #toasts div { border:1px solid #5a8cb033; box-shadow:0 0 12px #3a5a7822; }
   body[data-late-november="1"] #prompt { border:1px solid #5a8cb044; color:#d8e8f4; }
