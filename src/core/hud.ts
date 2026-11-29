@@ -143,6 +143,7 @@ function prepSubText() {
     'hud.prepMoodThreshold',
     'hud.prepMoodLiminal',
     'hud.prepMoodCusp',
+    'hud.prepMoodEclipse',
   );
   const mood = prepMood ? ` <span class="hud-mood">${t(prepMood)}</span>` : '';
   return t('hud.prep', { sec }) + buildPause + hint + t('hud.prepStart') + mood;
@@ -160,6 +161,7 @@ function refreshStaticHud() {
       'hud.pauseMoodThreshold',
       'hud.pauseMoodLiminal',
       'hud.pauseMoodCusp',
+      'hud.pauseMoodEclipse',
     );
     const mood = pauseMood ? `<span class="pause-mood">${t(pauseMood)}</span>` : '';
     pause.innerHTML = `${t('hud.pause')}${mood}`;

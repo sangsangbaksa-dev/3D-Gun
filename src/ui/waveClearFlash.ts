@@ -29,6 +29,8 @@ body[data-november-liminal="1"] #ztWaveClear .box{border-color:#b8f0ff88;box-sha
 body[data-november-liminal="1"] #ztWaveClear .mood{color:#d8fcffff}
 body[data-november-cusp="1"] #ztWaveClear .box{border-color:#c8f8ff99;box-shadow:0 8px 32px #000a,0 0 60px #98e8ff99}
 body[data-november-cusp="1"] #ztWaveClear .mood{color:#e8feffff}
+body[data-november-eclipse="1"] #ztWaveClear .box{border-color:#d8fcffaa;box-shadow:0 8px 32px #000a,0 0 64px #a8f0ffaa}
+body[data-november-eclipse="1"] #ztWaveClear .mood{color:#f8feffff}
 body[data-late-november="1"] #ztWaveClear b{letter-spacing:.06em}
 body[data-season="december"] #ztWaveClear .box{border-color:#8a7ab888;box-shadow:0 8px 32px #000a,0 0 28px #4a3a6844}
 body[data-season="december"] #ztWaveClear b{color:#b8a8e0;text-shadow:0 2px 8px #2a2048}
@@ -56,7 +58,7 @@ function render() {
   });
   let extra = '';
   if (isBossWave(w + 1) && w + 1 <= FINAL_WAVE) extra = t('waveClear.nextBoss');
-  const wcMood = novemberMoodKey('waveClear.moodLateNov', 'waveClear.moodCurtain', 'waveClear.moodVestige', 'waveClear.moodThreshold', 'waveClear.moodLiminal', 'waveClear.moodCusp');
+  const wcMood = novemberMoodKey('waveClear.moodLateNov', 'waveClear.moodCurtain', 'waveClear.moodVestige', 'waveClear.moodThreshold', 'waveClear.moodLiminal', 'waveClear.moodCusp', 'waveClear.moodEclipse');
   const mood = wcMood ? `<div class="mood">${t(wcMood)}</div>` : '';
   el.innerHTML = `<div class="box"><b>${t('waveClear.title', { n: w })}</b><div class="sub">${t('waveClear.rewards', { gold, heal })}${extra}</div>${mood}</div>`;
 }

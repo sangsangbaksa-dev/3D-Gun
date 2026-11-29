@@ -43,7 +43,12 @@ export function isNovemberCusp(): boolean {
   return month() === 11 && dayOfMonth() >= 28;
 }
 
-/** Pick late-November mood i18n key (cusp overrides liminal on 28+). */
+/** November 29th+: calendar’s last day before December (mirrors godot seasonal.gd is_november_eclipse). */
+export function isNovemberEclipse(): boolean {
+  return month() === 11 && dayOfMonth() >= 29;
+}
+
+/** Pick late-November mood i18n key (eclipse overrides cusp on 29+). */
 export function novemberMoodKey(
   lateKey: string,
   curtainKey: string,
@@ -51,8 +56,10 @@ export function novemberMoodKey(
   thresholdKey?: string,
   liminalKey?: string,
   cuspKey?: string,
+  eclipseKey?: string,
 ): string | null {
   if (!isLateNovember()) return null;
+  if (isNovemberEclipse() && eclipseKey) return eclipseKey;
   if (isNovemberCusp() && cuspKey) return cuspKey;
   if (isNovemberLiminal() && liminalKey) return liminalKey;
   if (isNovemberThreshold() && thresholdKey) return thresholdKey;
@@ -62,6 +69,7 @@ export function novemberMoodKey(
 
 export function lateNovemberLeafMul(): number {
   if (month() !== 11) return 1;
+  if (isNovemberEclipse()) return 1.64;
   if (isNovemberCusp()) return 1.58;
   if (isNovemberLiminal()) return 1.52;
   if (isNovemberThreshold()) return 1.46;
@@ -74,6 +82,9 @@ export function lateNovemberLeafMul(): number {
 export function titleSliceExtra(locale: string): string {
   switch (month()) {
     case 11:
+      if (isNovemberEclipse()) {
+        return locale === 'ko' ? ' · 11월 종일, 12월 앞 마지막 낮' : ' · November eclipse, the last day before snow';
+      }
       if (isNovemberCusp()) {
         return locale === 'ko' ? ' · 11월 끝, 눈 앞 한밤' : ' · November cusp, the final night before snow';
       }
@@ -143,6 +154,7 @@ export function bodySeasonAttr(): string {
 export function bannerClearAccentHex(): string {
   switch (month()) {
     case 11:
+      if (isNovemberEclipse()) return '#e8feff';
       if (isNovemberCusp()) return '#d4f8ff';
       if (isNovemberLiminal()) return '#c8f4ff';
       if (isNovemberThreshold()) return '#b4e8ff';
@@ -162,7 +174,9 @@ export function combatMistTint(): { r: number; g: number; b: number; a: number }
         r: 0.38,
         g: 0.52,
         b: 0.68,
-        a: isNovemberCusp()
+        a: isNovemberEclipse()
+          ? 0.128
+          : isNovemberCusp()
           ? 0.122
           : isNovemberLiminal()
           ? 0.116
@@ -197,7 +211,9 @@ export function atmosphereFogTint(): { r: number; g: number; b: number; farMul: 
         r: 0.78,
         g: 0.86,
         b: 0.94,
-        farMul: isNovemberCusp()
+        farMul: isNovemberEclipse()
+          ? 1.22
+          : isNovemberCusp()
           ? 1.2
           : isNovemberLiminal()
           ? 1.18
@@ -318,7 +334,8 @@ export function combatLeafWindMul(): number {
   const threshold = isNovemberThreshold() ? 1.04 : 1;
   const liminal = isNovemberLiminal() ? 1.05 : 1;
   const cusp = isNovemberCusp() ? 1.04 : 1;
-  return 1.2 * late * curtain * vestige * threshold * liminal * cusp;
+  const eclipse = isNovemberEclipse() ? 1.05 : 1;
+  return 1.2 * late * curtain * vestige * threshold * liminal * cusp * eclipse;
 }
 
 /** Core-under-attack edge glow base (lerps toward alert red in the view). Mirrors godot/scripts/seasonal.gd core_alert_edge_glow. */
@@ -339,6 +356,7 @@ export function coreAlertEdgeGlowRgb(): { r: number; g: number; b: number } | nu
 export function ambientSeasonAdjust(): { windMul: number; droneMul: number; cutoffAdd: number } {
   switch (month()) {
     case 11:
+      if (isNovemberEclipse()) return { windMul: 1.6, droneMul: 0.7, cutoffAdd: 80 };
       if (isNovemberCusp()) return { windMul: 1.56, droneMul: 0.72, cutoffAdd: 76 };
       if (isNovemberLiminal()) return { windMul: 1.52, droneMul: 0.74, cutoffAdd: 72 };
       if (isNovemberThreshold()) return { windMul: 1.48, droneMul: 0.76, cutoffAdd: 68 };
@@ -420,5 +438,7 @@ export function applySeasonDatasets() {
     else delete el.dataset.novemberLiminal;
     if (isNovemberCusp()) el.dataset.novemberCusp = '1';
     else delete el.dataset.novemberCusp;
+    if (isNovemberEclipse()) el.dataset.novemberEclipse = '1';
+    else delete el.dataset.novemberEclipse;
   }
 }

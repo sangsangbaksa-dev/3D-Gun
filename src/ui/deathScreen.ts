@@ -94,6 +94,8 @@ body[data-november-liminal="1"] #ztDeath .tint{background:radial-gradient(ellips
 body[data-november-liminal="1"] #ztDeath .ttl .dmood{color:#d8fcffee;text-shadow:0 0 22px #68b0d8}
 body[data-november-cusp="1"] #ztDeath .tint{background:radial-gradient(ellipse at 50% 55%,#78a8d848 0%,#18487890 48%,#060410ee 100%)}
 body[data-november-cusp="1"] #ztDeath .ttl .dmood{color:#e8feffff;text-shadow:0 0 24px #70b8e0}
+body[data-november-eclipse="1"] #ztDeath .tint{background:radial-gradient(ellipse at 50% 55%,#80b0e052 0%,#10487898 48%,#04040eee 100%)}
+body[data-november-eclipse="1"] #ztDeath .ttl .dmood{color:#f8feffff;text-shadow:0 0 26px #78c0e8}
 body[data-season="december"] #ztDeath .tint{background:radial-gradient(ellipse at 50% 55%,#6a58a822 0%,#3a286866 48%,#1a0818e8 100%)}
 body[data-season="december"] #ztDeath .ttl h1{color:#d8cce8;text-shadow:0 0 28px #8a7ac8aa,0 6px 0 #281a38,0 0 2px #fff4}
 body[data-season="december"] #ztDeath .ttl p{color:#b8a8e0cc;text-shadow:0 0 10px #5a4878}
@@ -146,7 +148,7 @@ export function playDeath(info: DeathInfo, onDone: () => void) {
 
   const title = info.reason === 'core' ? t('death.coreTitle') : t('death.playerTitle');
   const sub = info.reason === 'core' ? t('death.coreSub') : t('death.playerSub', { wave: r.wave });
-  const deathMood = novemberMoodKey('death.moodLateNov', 'death.moodCurtain', 'death.moodVestige', 'death.moodThreshold', 'death.moodLiminal', 'death.moodCusp');
+  const deathMood = novemberMoodKey('death.moodLateNov', 'death.moodCurtain', 'death.moodVestige', 'death.moodThreshold', 'death.moodLiminal', 'death.moodCusp', 'death.moodEclipse');
   const dmood = deathMood ? `<span class="dmood">${t(deathMood)}</span>` : '';
   const extras = (Object.keys(r.kept) as WalletKey[])
     .filter((k) => k !== 'gold' && k !== 'skillPoints' && (r.kept[k] ?? 0) > 0)

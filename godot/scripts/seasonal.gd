@@ -29,9 +29,15 @@ static func is_november_cusp() -> bool:
 	var dt := Time.get_datetime_dict_from_system()
 	return dt.month == 11 and dt.day >= 28
 
-static func november_mood_key(late_key: String, curtain_key: String, vestige_key: String = "", threshold_key: String = "", liminal_key: String = "", cusp_key: String = "") -> String:
+static func is_november_eclipse() -> bool:
+	var dt := Time.get_datetime_dict_from_system()
+	return dt.month == 11 and dt.day >= 29
+
+static func november_mood_key(late_key: String, curtain_key: String, vestige_key: String = "", threshold_key: String = "", liminal_key: String = "", cusp_key: String = "", eclipse_key: String = "") -> String:
 	if not is_late_november():
 		return ""
+	if is_november_eclipse() and eclipse_key != "":
+		return eclipse_key
 	if is_november_cusp() and cusp_key != "":
 		return cusp_key
 	if is_november_liminal() and liminal_key != "":
@@ -48,6 +54,8 @@ static func title_slice_extra(locale: String) -> String:
 	var dt := Time.get_datetime_dict_from_system()
 	match dt.month:
 		11:
+			if is_november_eclipse():
+				return " · " + ("11월 종일, 12월 앞 마지막 낮" if locale == "ko" else "November eclipse, the last day before snow")
 			if is_november_cusp():
 				return " · " + ("11월 끝, 눈 앞 한밤" if locale == "ko" else "November cusp, the final night before snow")
 			if is_november_liminal():
@@ -88,6 +96,8 @@ static func atmosphere_fog_tint() -> Color:
 static func atmosphere_fog_far_mul() -> float:
 	match Time.get_datetime_dict_from_system().month:
 		11:
+			if is_november_eclipse():
+				return 1.22
 			if is_november_cusp():
 				return 1.20
 			if is_november_liminal():
@@ -138,6 +148,8 @@ static func ember_amount() -> int:
 static func combat_mist_tint() -> Color:
 	match Time.get_datetime_dict_from_system().month:
 		11:
+			if is_november_eclipse():
+				return Color(0.38, 0.52, 0.68, 0.128)
 			if is_november_cusp():
 				return Color(0.38, 0.52, 0.68, 0.122)
 			if is_november_liminal():
@@ -169,6 +181,8 @@ static func late_november_leaf_mul() -> float:
 	var dt := Time.get_datetime_dict_from_system()
 	if dt.month != 11:
 		return 1.0
+	if dt.day >= 29:
+		return 1.64
 	if dt.day >= 28:
 		return 1.58
 	if dt.day >= 27:
@@ -195,6 +209,8 @@ static func leaf_particles() -> Dictionary:
 static func ambient_season_adjust() -> Dictionary:
 	match Time.get_datetime_dict_from_system().month:
 		11:
+			if is_november_eclipse():
+				return {"wind_mul": 1.60, "drone_mul": 0.70, "cutoff_add": 80.0}
 			if is_november_cusp():
 				return {"wind_mul": 1.56, "drone_mul": 0.72, "cutoff_add": 76.0}
 			if is_november_liminal():
