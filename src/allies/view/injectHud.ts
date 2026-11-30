@@ -33,6 +33,9 @@ body[data-november-cusp="1"] .al-inj .inj-mood{color:#e8feffff}
 body[data-november-eclipse="1"] .al-inj .t{border-color:#c8f8ffaa;box-shadow:0 0 34px #a8e8ff66}
 body[data-november-eclipse="1"] .al-inj .f{background:linear-gradient(90deg,#062850,#d0fcff)}
 body[data-november-eclipse="1"] .al-inj .inj-mood{color:#f8feffff}
+body[data-november-terminus="1"] .al-inj .t{border-color:#d8ffffbb;box-shadow:0 0 36px #b8f0ff77}
+body[data-november-terminus="1"] .al-inj .f{background:linear-gradient(90deg,#042040,#e8ffff)}
+body[data-november-terminus="1"] .al-inj .inj-mood{color:#ffffff}
 body[data-season="december"] .al-inj .t{border-color:#7a6ab066}
 body[data-season="december"] .al-inj .f{background:linear-gradient(90deg,#4a3a7a,#9a8ac8)}
 `;
@@ -60,7 +63,7 @@ export class InjectHud {
   }
   show(text: string, progress: number) {
     this.box.style.display = 'block';
-    const injMood = novemberMoodKey('ally.inject.moodLateNov', 'ally.inject.moodCurtain', 'ally.inject.moodVestige', 'ally.inject.moodThreshold', 'ally.inject.moodLiminal', 'ally.inject.moodCusp', 'ally.inject.moodEclipse');
+    const injMood = novemberMoodKey('ally.inject.moodLateNov', 'ally.inject.moodCurtain', 'ally.inject.moodVestige', 'ally.inject.moodThreshold', 'ally.inject.moodLiminal', 'ally.inject.moodCusp', 'ally.inject.moodEclipse', 'ally.inject.moodTerminus');
     const mood = injMood ? `<span class="inj-mood">${t(injMood)}</span>` : '';
     this.label.innerHTML = text + mood;
     const fill = injectBarFillCss();

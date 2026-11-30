@@ -48,7 +48,12 @@ export function isNovemberEclipse(): boolean {
   return month() === 11 && dayOfMonth() >= 29;
 }
 
-/** Pick late-November mood i18n key (eclipse overrides cusp on 29+). */
+/** November 30th+: the month’s final calendar day (mirrors godot seasonal.gd is_november_terminus). */
+export function isNovemberTerminus(): boolean {
+  return month() === 11 && dayOfMonth() >= 30;
+}
+
+/** Pick late-November mood i18n key (terminus overrides eclipse on 30+). */
 export function novemberMoodKey(
   lateKey: string,
   curtainKey: string,
@@ -57,8 +62,10 @@ export function novemberMoodKey(
   liminalKey?: string,
   cuspKey?: string,
   eclipseKey?: string,
+  terminusKey?: string,
 ): string | null {
   if (!isLateNovember()) return null;
+  if (isNovemberTerminus() && terminusKey) return terminusKey;
   if (isNovemberEclipse() && eclipseKey) return eclipseKey;
   if (isNovemberCusp() && cuspKey) return cuspKey;
   if (isNovemberLiminal() && liminalKey) return liminalKey;
@@ -69,6 +76,7 @@ export function novemberMoodKey(
 
 export function lateNovemberLeafMul(): number {
   if (month() !== 11) return 1;
+  if (isNovemberTerminus()) return 1.7;
   if (isNovemberEclipse()) return 1.64;
   if (isNovemberCusp()) return 1.58;
   if (isNovemberLiminal()) return 1.52;
@@ -82,6 +90,9 @@ export function lateNovemberLeafMul(): number {
 export function titleSliceExtra(locale: string): string {
   switch (month()) {
     case 11:
+      if (isNovemberTerminus()) {
+        return locale === 'ko' ? ' · 11월 말일, 달이 끝나는 순간' : ' · November terminus, the month’s final hour';
+      }
       if (isNovemberEclipse()) {
         return locale === 'ko' ? ' · 11월 종일, 12월 앞 마지막 낮' : ' · November eclipse, the last day before snow';
       }
@@ -154,6 +165,7 @@ export function bodySeasonAttr(): string {
 export function bannerClearAccentHex(): string {
   switch (month()) {
     case 11:
+      if (isNovemberTerminus()) return '#f4ffff';
       if (isNovemberEclipse()) return '#e8feff';
       if (isNovemberCusp()) return '#d4f8ff';
       if (isNovemberLiminal()) return '#c8f4ff';
@@ -174,7 +186,9 @@ export function combatMistTint(): { r: number; g: number; b: number; a: number }
         r: 0.38,
         g: 0.52,
         b: 0.68,
-        a: isNovemberEclipse()
+        a: isNovemberTerminus()
+          ? 0.134
+          : isNovemberEclipse()
           ? 0.128
           : isNovemberCusp()
           ? 0.122
@@ -211,7 +225,9 @@ export function atmosphereFogTint(): { r: number; g: number; b: number; farMul: 
         r: 0.78,
         g: 0.86,
         b: 0.94,
-        farMul: isNovemberEclipse()
+        farMul: isNovemberTerminus()
+          ? 1.24
+          : isNovemberEclipse()
           ? 1.22
           : isNovemberCusp()
           ? 1.2
@@ -335,7 +351,8 @@ export function combatLeafWindMul(): number {
   const liminal = isNovemberLiminal() ? 1.05 : 1;
   const cusp = isNovemberCusp() ? 1.04 : 1;
   const eclipse = isNovemberEclipse() ? 1.05 : 1;
-  return 1.2 * late * curtain * vestige * threshold * liminal * cusp * eclipse;
+  const terminus = isNovemberTerminus() ? 1.06 : 1;
+  return 1.2 * late * curtain * vestige * threshold * liminal * cusp * eclipse * terminus;
 }
 
 /** Core-under-attack edge glow base (lerps toward alert red in the view). Mirrors godot/scripts/seasonal.gd core_alert_edge_glow. */
@@ -356,6 +373,7 @@ export function coreAlertEdgeGlowRgb(): { r: number; g: number; b: number } | nu
 export function ambientSeasonAdjust(): { windMul: number; droneMul: number; cutoffAdd: number } {
   switch (month()) {
     case 11:
+      if (isNovemberTerminus()) return { windMul: 1.64, droneMul: 0.68, cutoffAdd: 84 };
       if (isNovemberEclipse()) return { windMul: 1.6, droneMul: 0.7, cutoffAdd: 80 };
       if (isNovemberCusp()) return { windMul: 1.56, droneMul: 0.72, cutoffAdd: 76 };
       if (isNovemberLiminal()) return { windMul: 1.52, droneMul: 0.74, cutoffAdd: 72 };
@@ -440,5 +458,7 @@ export function applySeasonDatasets() {
     else delete el.dataset.novemberCusp;
     if (isNovemberEclipse()) el.dataset.novemberEclipse = '1';
     else delete el.dataset.novemberEclipse;
+    if (isNovemberTerminus()) el.dataset.novemberTerminus = '1';
+    else delete el.dataset.novemberTerminus;
   }
 }
